@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Descubra quais classes o modelo confunde e veja precisão, recall e F1 por categoria.">
+  <title>Raio X do Classificador · Daniel Bosco</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="analise.js"></script>
+  <script defer src="interface.js"></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="https://github.com/Danielbosco5" class="brand"><i aria-hidden="true"></i>Daniel Bosco</a>
+      <a class="source" href="https://github.com/Danielbosco5/raio-x-do-classificador">Código no GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <small>Classificação multiclasse</small>
+        <h1>Raio X do Classificador</h1>
+        <p>Descubra quais classes o modelo confunde e veja precisão, recall e F1 por categoria.</p>
+      </div>
+      <button id="download" class="light">Baixar resultado ↓</button>
+    </div>
+    <div class="grid">
+      <section class="input">
+        <div class="row">
+          <h2><label for="data">Entrada JSON</label></h2>
+          <button class="link" id="restore">Restaurar exemplo</button>
+        </div>
+        <p>Use duas listas alinhadas. Cada posição contém o rótulo esperado e a previsão do modelo.</p>
+        <textarea id="data" spellcheck="false" autocorrect="off" autocapitalize="off" aria-describedby="error"></textarea>
+        <div id="error" role="alert"></div>
+        <div class="row actions">
+          <input type="file" id="file" accept=".json,application/json" hidden>
+          <button class="light" id="import">Abrir arquivo</button>
+          <button id="run">Analisar →</button>
+        </div>
+        <p class="privacy">Cálculo local no navegador · Ctrl + Enter para analisar</p>
+      </section>
+      <div class="result">
+        <div id="metrics" aria-live="polite"></div>
+        <section>
+          <div class="row">
+            <h2>F1 por classe</h2>
+            <span id="status" role="status"></span>
+          </div>
+          <div id="chart"></div>
+          <div class="scroll"><table></table></div>
+          <p class="note">A tabela mostra os destinos dos erros. A matriz completa, com linhas reais e colunas previstas, está no relatório JSON.</p>
+        </section>
+      </div>
+    </div>
+    <footer>Exemplo com dados fictícios &nbsp; · &nbsp; <a href="https://github.com/Danielbosco5/raio-x-do-classificador#como-funciona">Como funciona ↗</a></footer>
+  </main>
+</body>
+</html>
